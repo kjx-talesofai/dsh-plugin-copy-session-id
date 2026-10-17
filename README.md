@@ -28,7 +28,7 @@ Copy a Session's ID in **DeepSeek Harness**, from either of two places: a Sessio
 
 复制的是**会话 ID**，不是标题。浏览器拒绝剪贴板写入时会显示「复制失败，请手动复制会话 ID」，而不是绿色成功提示。
 
-安装：DSH「添加插件」里填 `github:kjx-talesofai/dsh-plugin-copy-session-id#v0.2.0`（本地目录要用**绝对路径**），装完**重启桌面端**。卸载就是反过来，在插件列表里移除再重启。
+安装：DSH「添加插件」里填 `github:kjx-talesofai/dsh-plugin-copy-session-id#v0.2.1`（本地目录要用**绝对路径**），装完**重启桌面端**。卸载就是反过来，在插件列表里移除再重启。
 
 </details>
 
@@ -37,16 +37,16 @@ Copy a Session's ID in **DeepSeek Harness**, from either of two places: a Sessio
 DSH → **Add plugin**:
 
 ```text
-github:kjx-talesofai/dsh-plugin-copy-session-id#v0.2.0
+github:kjx-talesofai/dsh-plugin-copy-session-id#v0.2.1
 ```
 
 ```sh
-dsh plugin --profile desktop add github:kjx-talesofai/dsh-plugin-copy-session-id#v0.2.0
+dsh plugin --profile desktop add github:kjx-talesofai/dsh-plugin-copy-session-id#v0.2.1
 ```
 
 Then **restart the desktop app**: the plugin row is what makes the harness serve the browser half into the page. A local checkout works too, with an absolute path. Upgrading is uninstall-then-install.
 
-Requires **DSH Desktop ≥ 0.2.0-rc.1** (the `peerDependencies` range on `@deepseek-ai/dsh` that the harness enforces). Verified by hand on macOS (Apple Silicon) · DSH Desktop 0.2.0-rc.2.
+Requires **DSH Desktop ≥ 0.2.0-rc.1** (the `peerDependencies` range on `@deepseek-ai/dsh` that the harness enforces). Verified by hand on macOS (Apple Silicon) · DSH Desktop 0.2.0-rc.2; re-checked on 0.2.1-rc.2, where the menu row still registers and takes its seat at order 500.
 
 ## How it works
 

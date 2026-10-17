@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-copy-session-id",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "description": "Copy a Session's ID from the sidebar Session menu or the open Session's header.",
   "license": "MIT",
