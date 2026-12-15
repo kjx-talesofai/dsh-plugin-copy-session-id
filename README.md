@@ -9,7 +9,7 @@ Copy a Session's ID in **DeepSeek Harness**, from either of two places: a Sessio
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/kjx-talesofai/dsh-plugin-copy-session-id?label=license&style=flat-square&color=green" alt="license"></a>
   <a href="https://github.com/kjx-talesofai/dsh-plugin-copy-session-id/actions/workflows/ci.yml"><img src="https://github.com/kjx-talesofai/dsh-plugin-copy-session-id/actions/workflows/ci.yml/badge.svg?branch=main&event=push" alt="CI"></a>
-  <img src="https://img.shields.io/badge/DSH-%E2%89%A5%200.2.0--rc.1-blueviolet?style=flat-square" alt="DSH >= 0.2.0-rc.1">
+  <img src="https://img.shields.io/badge/DSH-%E2%89%A5%200.3.0--rc.2-blueviolet?style=flat-square" alt="DSH >= 0.3.0-rc.2">
 </p>
 
 > 侧边栏会话菜单、以及当前会话标题栏，都能一键复制会话 ID
@@ -28,7 +28,7 @@ Copy a Session's ID in **DeepSeek Harness**, from either of two places: a Sessio
 
 复制的是**会话 ID**，不是标题。浏览器拒绝剪贴板写入时会显示「复制失败，请手动复制会话 ID」，而不是绿色成功提示。
 
-安装：DSH「添加插件」里填 `github:kjx-talesofai/dsh-plugin-copy-session-id#v0.2.1`（本地目录要用**绝对路径**），装完**重启桌面端**。卸载就是反过来，在插件列表里移除再重启。
+安装：DSH「添加插件」里填 `github:kjx-talesofai/dsh-plugin-copy-session-id#v0.3.0`（本地目录要用**绝对路径**），装完**重启桌面端**。卸载就是反过来，在插件列表里移除再重启。
 
 </details>
 
@@ -37,16 +37,22 @@ Copy a Session's ID in **DeepSeek Harness**, from either of two places: a Sessio
 DSH → **Add plugin**:
 
 ```text
-github:kjx-talesofai/dsh-plugin-copy-session-id#v0.2.1
+github:kjx-talesofai/dsh-plugin-copy-session-id#v0.3.0
 ```
 
 ```sh
-dsh plugin --profile desktop add github:kjx-talesofai/dsh-plugin-copy-session-id#v0.2.1
+dsh plugin --profile desktop add github:kjx-talesofai/dsh-plugin-copy-session-id#v0.3.0
 ```
 
 Then **restart the desktop app**: the plugin row is what makes the harness serve the browser half into the page. A local checkout works too, with an absolute path. Upgrading is uninstall-then-install.
 
-Requires **DSH Desktop ≥ 0.2.0-rc.1** (the `peerDependencies` range on `@deepseek-ai/dsh` that the harness enforces). Verified by hand on macOS (Apple Silicon) · DSH Desktop 0.2.0-rc.2; re-checked on 0.2.1-rc.2, where the menu row still registers and takes its seat at order 500.
+Requires **DSH Desktop `^0.3.0-rc.2`** — declared as `engines.dsh` and as the
+`peerDependencies` range on `@deepseek-ai/dsh`. This is the breaking DSH 0.3
+line: DSH 0.2.x refuses it with `incompatible-version`; use v0.2.1 there.
+Re-verified on **DSH 0.3.0-rc.2** in a real Web profile: both surfaces register
+and the client half mounts. DSH 0.3 also ships its own Copy Session ID menu
+action and header menu entry; this plugin keeps adding its own menu row and
+header control.
 
 ## How it works
 

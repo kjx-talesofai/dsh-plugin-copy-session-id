@@ -527,8 +527,9 @@ test('the manifest declares the bundle patch, the client half, and an icon', () 
   assert.equal(pkg.exports['.'].default, './index.js')
   assert.equal(pkg.exports['./client'].default, './client.js')
 
-  // The enforced compatibility gate reads peerDependencies, not dsh.engines.
-  assert.match(pkg.peerDependencies['@deepseek-ai/dsh'], /^>=0\.2\.0-rc\.1 <0\.3\.0-0$/)
+  // DSH 0.3 is a breaking upgrade: declare the running release as the floor.
+  assert.equal(pkg.engines.dsh, '^0.3.0-rc.2')
+  assert.equal(pkg.peerDependencies['@deepseek-ai/dsh'], '^0.3.0-rc.2')
   assert.equal(pkg.private, undefined, 'a publishable package must not be private')
 
   for (const relative of ['cordis.patch.yml', 'assets/icon.svg', 'index.js', 'client.js']) {

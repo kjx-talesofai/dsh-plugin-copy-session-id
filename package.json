@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-copy-session-id",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "type": "module",
   "description": "Copy a Session's ID from the sidebar Session menu or the open Session's header.",
   "license": "MIT",
@@ -36,16 +36,14 @@
     "LICENSE"
   ],
   "engines": {
-    "node": ">=22"
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": "^0.3.0-rc.2"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh": ">=0.2.0-rc.1 <0.3.0-0"
+    "@deepseek-ai/dsh": "^0.3.0-rc.2"
   },
   "dsh": {
     "manifestVersion": 1,
-    "engines": {
-      "dsh": ">=0.2.0-rc.1 <0.3.0-0"
-    },
     "bundle": {
       "patch": "./cordis.patch.yml"
     },
